@@ -1,0 +1,31 @@
+services:
+  odoo:
+    image: odoo:18
+    ports:
+      - "8069:8069"
+    depends_on:
+      - db
+    volumes:
+      - ./extra-addons:/mnt/extra-addons
+      - ./config/odoo.conf:/etc/odoo/odoo.conf
+
+  db:
+    image: postgres:16
+    environment:
+      - POSTGRES_USER=odoo
+      - POSTGRES_PASSWORD=odoo
+      - POSTGRES_DB=odoo
+    volumes:
+      - db_data:/var/lib/postgresql/data
+
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    depends_on:
+      - db
+    environment:
+      - PGADMIN_DEFAULT_EMAIL=admin@gmail.com
+      - PGADMIN_DEFAULT_PASSWORD=admin.
+    ports:
+      - "8085:80"
+volumes:
+  db_data:
